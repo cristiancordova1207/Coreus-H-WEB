@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coreus</title>
-<meta name="description" content="Coreus — un solo programa, compatible con tus juegos favoritos.">
+<meta name="description" content="Coreus — Crosshair, Scope y HWID Test Lab para Windows 10/11.">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -20,8 +20,9 @@ html{scroll-behavior:smooth}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;
   background-image:radial-gradient(900px 500px at 50% -120px,#3a1266 0%,transparent 70%),radial-gradient(600px 400px at 100% 40%,#1d0a36 0%,transparent 70%),radial-gradient(600px 400px at 0% 70%,#1a0832 0%,transparent 70%);
   background-attachment:fixed}
-h1,h2,h3,.btn,.nav a,.price b{font-family:Archivo,sans-serif}
+h1,h2,h3,.btn,.nav a{font-family:Archivo,sans-serif}
 a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img{display:block;max-width:100%}
 .wrap{width:min(1160px,92vw);margin:0 auto}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
@@ -29,23 +30,46 @@ main,header,footer{position:relative;z-index:1}
 
 /* NAV */
 header{position:sticky;top:14px;z-index:20;margin-top:14px}
-.nav{display:flex;align-items:center;gap:28px;padding:10px 14px 10px 18px;border:1px solid var(--line2);border-radius:999px;
+.nav{display:flex;align-items:center;gap:18px;padding:10px 12px 10px 18px;border:1px solid var(--line2);border-radius:999px;
   background:rgba(16,8,28,.72);backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
 .brand{display:flex;align-items:center;gap:10px;font-family:Archivo;font-weight:900;font-size:20px;letter-spacing:.5px}
 .brand img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(180,77,255,.6))}
-.nav ul{display:flex;gap:6px;list-style:none;margin:0 auto}
-.nav .btn.ghost.sm{margin-right:-18px}
-.nav ul a{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute);padding:9px 16px;border-radius:999px;transition:.2s}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 auto}
+.nav ul a{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute);padding:9px 14px;border-radius:999px;transition:.2s}
 .nav ul a:hover{color:var(--txt)}
 .nav ul a.on{color:#fff;background:linear-gradient(180deg,rgba(180,77,255,.28),rgba(124,44,255,.18));box-shadow:inset 0 0 0 1px rgba(180,77,255,.45)}
+.tools{display:flex;align-items:center;gap:8px}
+.icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line2);transition:.2s}
+.icon:hover{box-shadow:inset 0 0 0 1px var(--p1),0 6px 20px rgba(150,50,255,.3);transform:translateY(-1px)}
+.icon svg{width:19px;height:19px;fill:#e9ddff}
+.icon[aria-disabled=true]{opacity:.55}
+.region{position:relative}
+.reg-btn{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 12px;border-radius:999px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line2);font:800 13px Archivo;letter-spacing:.5px}
+.reg-btn:hover{box-shadow:inset 0 0 0 1px var(--p1)}
+.reg-btn img,.reg-pop img{width:26px;height:18px;object-fit:cover;border-radius:4px}
+.reg-btn .car{font-size:10px;color:var(--mute);transition:transform .25s}
+.reg-btn[aria-expanded=true] .car{transform:rotate(180deg)}
+.reg-pop{position:absolute;right:0;top:calc(100% + 10px);width:250px;padding:14px;border-radius:18px;border:1px solid var(--line2);background:rgba(18,9,30,.97);backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.6);animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}}
+.reg-pop small{display:block;font-size:10.5px;font-weight:800;letter-spacing:1.6px;color:var(--dim);text-transform:uppercase;margin:4px 6px 8px}
+.reg-pop button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:12px;font-weight:600;font-size:14px;text-align:left}
+.reg-pop button:hover{background:rgba(255,255,255,.05)}
+.reg-pop button.on{background:rgba(180,77,255,.16)}
+.reg-pop button.on::after{content:"✓";margin-left:auto;color:var(--p3)}
+.cur{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px;border:1px solid var(--line2);background:rgba(180,77,255,.1);font:800 14px Archivo}
+.cur span{font:500 11.5px Inter;color:var(--mute)}
+.cart-btn{position:relative}
+.cart-btn .n{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--ok);color:#03140a;font:800 11px Inter;display:grid;place-items:center}
+.cart-btn .n[hidden]{display:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:800;font-size:14px;letter-spacing:.8px;text-transform:uppercase;
   color:#fff;padding:13px 22px;border-radius:12px;background:linear-gradient(135deg,var(--p1),var(--p2));
   box-shadow:0 8px 28px rgba(150,50,255,.45),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(170,70,255,.6),inset 0 1px 0 rgba(255,255,255,.3)}
 .btn.ghost{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line2)}
 .btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--p1),0 8px 24px rgba(150,50,255,.25)}
-.btn.sm{padding:10px 16px;font-size:12px;border-radius:999px}
-.burger{display:none;background:none;border:0;color:#fff;font-size:24px;cursor:pointer;margin-left:auto}
+.btn.sm{padding:11px 18px;font-size:12.5px;border-radius:999px}
+.btn[disabled]{cursor:not-allowed;opacity:.55;transform:none;box-shadow:none}
+.burger{display:none;font-size:24px;margin-left:auto}
 
 /* VIEWS */
 .view{display:none;animation:in .5s ease both}
@@ -55,7 +79,7 @@ section{padding:70px 0}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--p3)}
 .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
 .h2{font-size:clamp(30px,4vw,44px);font-weight:900;letter-spacing:-.5px;margin:12px 0 10px}
-.lead{color:var(--mute);max-width:560px;line-height:1.6}
+.lead{color:var(--mute);max-width:620px;line-height:1.6}
 .head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
 
 /* HERO */
@@ -64,7 +88,7 @@ section{padding:70px 0}
 @keyframes float{50%{transform:translateY(-12px) rotate(-1.5deg)}}
 .hero h1{font-size:clamp(48px,8vw,96px);font-weight:900;letter-spacing:-2px;line-height:.95;
   background:linear-gradient(180deg,#fff 30%,#c58bff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--mute);font-size:18px;max-width:600px;margin:18px auto 30px;line-height:1.6}
+.hero p{color:var(--mute);font-size:18px;max-width:640px;margin:18px auto 30px;line-height:1.6}
 .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03);font-size:13px;color:var(--mute);margin-bottom:22px}
 .pill b{color:var(--ok)}
@@ -72,14 +96,13 @@ section{padding:70px 0}
 /* GAME CARDS */
 .rail{position:relative;overflow:hidden;padding:20px 0 30px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .track{display:flex;gap:18px;width:max-content;animation:scroll 50s linear infinite}
-.rail:hover .track{animation-play-state:paused}
+.rail:hover .track,.rail:hover .revs{animation-play-state:paused}
 @keyframes scroll{to{transform:translateX(-50%)}}
-.game{position:relative;width:200px;aspect-ratio:2/3;border-radius:var(--r);overflow:hidden;flex:none;cursor:pointer;
+.game{position:relative;width:200px;aspect-ratio:2/3;border-radius:var(--r);overflow:hidden;flex:none;
   border:1px solid var(--line2);background:var(--card);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
 .game:hover{transform:translateY(-8px) scale(1.03);border-color:var(--p1);box-shadow:0 20px 50px rgba(150,50,255,.45)}
 .game img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .game:hover img{transform:scale(1.08)}
-.art{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-family:Archivo;font-weight:900;font-size:28px;line-height:1;text-transform:uppercase;letter-spacing:-.5px}
 .game .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(7,4,13,.95))}
 .game .name{position:absolute;left:14px;right:14px;bottom:14px;font-family:Archivo;font-weight:800;font-size:17px;line-height:1.15}
 .game .name small{display:block;font-family:Inter;font-weight:500;font-size:11px;color:var(--mute);margin-top:4px;letter-spacing:.5px}
@@ -88,6 +111,70 @@ section{padding:70px 0}
 .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
 .grid .game{width:auto}
+
+/* PROGRAMS */
+.progs{display:grid;gap:26px}
+.pg{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;padding:30px;border-radius:26px;border:1px solid var(--line2);
+  background:radial-gradient(500px 280px at 0% 0%,rgba(180,77,255,.2),transparent 70%),linear-gradient(160deg,#1a0c2c,#0e0718)}
+.pg .main{border-radius:16px;overflow:hidden;border:1px solid var(--line2);cursor:zoom-in;background:#0c0614}
+.pg .main img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.pg .thumbs{display:flex;gap:10px;margin-top:10px}
+.pg .thumbs button{flex:1;border-radius:10px;overflow:hidden;border:1px solid var(--line2);opacity:.6;transition:.2s}
+.pg .thumbs button.on,.pg .thumbs button:hover{opacity:1;border-color:var(--p1)}
+.pg .thumbs img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.pg .top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.pg .top img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(180,77,255,.6))}
+.pg h3{font-size:28px;font-weight:900;letter-spacing:-.5px}
+.pg h3 span{color:var(--p3)}
+.pg p{color:var(--mute);line-height:1.6;margin-bottom:16px}
+.pg ul{list-style:none;display:grid;gap:8px;margin-bottom:18px}
+.pg li{display:flex;gap:10px;font-size:14.5px;line-height:1.45}
+.pg li::before{content:"✓";color:var(--ok);font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tags span{font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:#ddd0f5}
+.tags .lab{border-color:rgba(255,174,59,.5);color:#ffd59a;background:rgba(255,174,59,.1)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+
+/* SHOP */
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.sc{display:flex;flex-direction:column;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(180deg,#1a0d2b,#110820);overflow:hidden;transition:.35s}
+.sc:hover{transform:translateY(-6px);border-color:var(--p1);box-shadow:0 18px 44px rgba(150,50,255,.35)}
+.sc .ph{position:relative;aspect-ratio:16/9;overflow:hidden}
+.sc .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.sc .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#1a0d2b)}
+.sc .bd{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.sc h3{font-size:20px;font-weight:800}
+.sc p{color:var(--mute);font-size:14px;line-height:1.55}
+.row{display:flex;align-items:baseline;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+.row b{font:900 20px Archivo;color:#fff;letter-spacing:0;text-transform:none}
+.soon{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:6px 11px;border-radius:999px;color:#fff;
+  background:linear-gradient(180deg,#ffb54a,#e07b00);box-shadow:0 4px 16px rgba(255,174,59,.4)}
+.sc .ph .soon{position:absolute;top:12px;right:12px;z-index:2}
+.sc .btn{margin-top:auto}
+
+/* CART DRAWER */
+.veil{position:fixed;inset:0;z-index:40;background:rgba(5,2,10,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.3s}
+.veil.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(400px,92vw);display:flex;flex-direction:column;padding:22px;background:#12091f;border-left:1px solid var(--line2);
+  box-shadow:-20px 0 60px rgba(0,0,0,.5);transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.9,.3,1)}
+.drawer.on{transform:none}
+.drawer h3{font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.drawer h3 button{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line2);font-size:16px}
+.items{flex:1;overflow-y:auto;display:grid;align-content:start;gap:10px}
+.it{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.it img{width:40px;height:40px;object-fit:contain}
+.it b{font:800 15px Archivo;display:block}
+.it small{color:var(--mute);font-size:12px}
+.it button{margin-left:auto;font-size:12px;color:#ff8aa5;padding:6px 10px;border-radius:8px}
+.it button:hover{background:rgba(255,60,100,.1)}
+.sum{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:12px}
+.sum .tot{display:flex;justify-content:space-between;font-weight:700}
+.sum p{color:var(--mute);font-size:13px;line-height:1.5}
+.muted{color:var(--mute)}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:4vw;background:rgba(5,2,10,.88);cursor:zoom-out}
+.lb img{max-height:90vh;border-radius:14px;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.6)}
 
 /* FEATURES / STATS */
 .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -105,18 +192,21 @@ section{padding:70px 0}
 
 /* REVIEWS */
 .revs{display:flex;gap:18px;width:max-content;animation:scroll 60s linear infinite}
-.rail:hover .revs{animation-play-state:paused}
-.rev{width:340px;flex:none;padding:22px;border-radius:var(--r);border:1px solid var(--line2);background:linear-gradient(180deg,rgba(30,15,50,.7),rgba(14,7,24,.85))}
+.rev{width:340px;flex:none;display:flex;flex-direction:column;padding:22px;border-radius:var(--r);border:1px solid var(--line2);background:linear-gradient(180deg,rgba(30,15,50,.7),rgba(14,7,24,.85))}
 .who{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:800 14px Archivo;color:#fff}
 .who b{font-family:Archivo;font-size:15px;display:flex;align-items:center;gap:8px}
 .who b img{width:20px;border-radius:3px}
-.rev p{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .who small{display:block;color:var(--ok);font-size:11.5px;font-weight:600;margin-top:2px}
 .st{display:flex;gap:4px;margin-bottom:14px}
 .st i{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff;background:#00b67a}
 .st i.off{background:rgba(255,255,255,.08);color:var(--dim)}
-.rev p{color:#d9cdee;font-size:14.5px;line-height:1.55}
+.tagp{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;margin-bottom:12px;color:#e9d5ff;background:rgba(180,77,255,.16);border:1px solid rgba(180,77,255,.35)}
+.rev p{color:#d9cdee;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.shots{display:flex;gap:8px;margin-top:14px}
+.shots button{flex:1;max-width:96px;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line2);cursor:zoom-in}
+.shots img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.shots button:hover img{transform:scale(1.08)}
 .empty{text-align:center;padding:44px 24px;border-radius:22px;border:1px dashed var(--line2);background:rgba(20,11,32,.5)}
 .empty .st{justify-content:center}
 .empty h3{font-size:22px;font-weight:800;margin-bottom:8px}
@@ -133,32 +223,22 @@ summary::after{content:"+";margin-left:auto;width:24px;height:24px;border-radius
 details[open] summary::after{transform:rotate(45deg)}
 details p{padding:0 18px 18px 58px;color:var(--mute);line-height:1.6;font-size:14.5px}
 
-/* SHOP */
-.prod{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding:44px;border-radius:26px;border:1px solid var(--line2);
-  background:radial-gradient(500px 300px at 20% 30%,rgba(180,77,255,.25),transparent 70%),linear-gradient(160deg,#1c0d30,#0f0719)}
-.prod .logo{width:100%;max-width:340px;margin:auto;filter:drop-shadow(0 0 40px rgba(180,77,255,.55));animation:float 6s ease-in-out infinite}
-.prod h3{font-size:clamp(32px,4vw,46px);font-weight:900;letter-spacing:-1px;margin:12px 0}
-.prod p{color:var(--mute);line-height:1.6;margin-bottom:22px}
-.soon{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:6px 12px;border-radius:999px;color:#fff;
-  background:linear-gradient(180deg,#ffb54a,#e07b00);box-shadow:0 4px 16px rgba(255,174,59,.4)}
-.mini{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.mini span{font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
-.mini span::before{content:"✓ ";color:var(--ok)}
-.btn[disabled]{cursor:not-allowed;opacity:.55;transform:none;box-shadow:none}
-
 footer{border-top:1px solid var(--line);margin-top:60px;padding:40px 0;color:var(--dim);font-size:13px}
 footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
-@media (max-width:860px){
+@media (max-width:1060px){
   .nav{border-radius:22px;flex-wrap:wrap;gap:10px}
   .burger{display:block}
-  .nav ul{display:none;width:100%;flex-direction:column}
+  .nav ul{display:none;width:100%;flex-direction:column;order:5}
   .nav.open ul{display:flex}
-  .nav .btn.sm{display:none}
-  .feats,.faq{grid-template-columns:1fr}
-  .band,.prod{grid-template-columns:1fr}
-  .prod{padding:28px}
+  .tools{order:4;width:100%;justify-content:flex-end}
+  .pg{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .feats,.faq,.band{grid-template-columns:1fr}
   .game{width:160px}
+  .pg{padding:20px}
+  .reg-btn .lbl{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -171,12 +251,27 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
     <a class="brand" href="#inicio"><img src="logo.png" alt="">COREUS</a>
     <button class="burger" aria-label="Menú" onclick="nav.classList.toggle('open')">☰</button>
     <ul>
-      <li><a href="#inicio" data-v="inicio">Inicio</a></li>
-      <li><a href="#tienda" data-v="tienda">Tienda</a></li>
-      <li><a href="#juegos" data-v="juegos">Juegos</a></li>
+      <li><a href="#inicio" data-v="inicio" data-i18n="nav_home"></a></li>
+      <li><a href="#programas" data-v="programas" data-i18n="nav_programs"></a></li>
+      <li><a href="#tienda" data-v="tienda" data-i18n="nav_shop"></a></li>
+      <li><a href="#juegos" data-v="juegos" data-i18n="nav_games"></a></li>
     </ul>
-    <a class="btn ghost sm" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener">Discord</a>
-    <a class="btn sm" href="#tienda">🛒 Comprar Coreus HWID</a>
+    <div class="tools">
+      <a class="icon" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener" aria-label="Discord" title="Discord">
+        <svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.8 19.8 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 11.8 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.7 19.7 0 0 0 6-3c.4-5.2-.7-9.8-3.4-13.7ZM8.3 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7.4 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg></a>
+      <a class="icon" id="yt" href="#" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></a>
+      <div class="region">
+        <button class="reg-btn" id="regBtn" aria-haspopup="true" aria-expanded="false"><img id="regFlag" alt=""><span class="lbl">USDT</span><span class="car">▲</span></button>
+        <div class="reg-pop" id="regPop" hidden>
+          <small data-i18n="region"></small>
+          <div id="regList"></div>
+          <small style="margin-top:12px" data-i18n="currency"></small>
+          <div class="cur">USDT <span data-i18n="currency_note"></span></div>
+        </div>
+      </div>
+      <button class="btn sm cart-btn" id="cartBtn">🛒 <span data-i18n="cart"></span><span class="n" id="cartN" hidden></span></button>
+    </div>
   </nav>
 </header>
 
@@ -184,151 +279,253 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
 <!-- ============ INICIO ============ -->
 <div class="view" id="v-inicio">
   <section class="hero wrap">
-    <div class="pill"><b>●</b> Online — compatible con <span id="count"></span> juegos</div>
+    <div class="pill"><b>●</b> <span id="pill"></span></div>
     <img class="logo" src="logo.png" alt="Logo de Coreus">
     <h1>COREUS</h1>
-    <p>Un solo programa para todos tus juegos. Instálalo una vez, elige tu juego y listo — rápido, ligero y siempre actualizado.</p>
+    <p data-i18n="hero_p"></p>
     <div class="cta">
-      <a class="btn" href="#tienda">Comprar Coreus HWID →</a>
-      <a class="btn ghost" href="#juegos">Juegos compatibles</a>
-      <a class="btn ghost" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener">Únete al Discord ↗</a>
+      <a class="btn" href="#programas" data-i18n="cta_programs"></a>
+      <a class="btn ghost" href="#juegos" data-i18n="cta_games"></a>
+      <a class="btn ghost" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener" data-i18n="cta_discord"></a>
     </div>
   </section>
 
   <section style="padding-top:20px">
     <div class="wrap head">
-      <div><span class="eyebrow">Compatibilidad</span><h2 class="h2">Juegos soportados</h2>
-      <p class="lead">Coreus HWID es compatible con todos estos juegos.</p></div>
-      <a class="btn ghost sm" href="#juegos">Ver todos →</a>
+      <div><span class="eyebrow" data-i18n="eb_compat"></span><h2 class="h2" data-i18n="h_compat"></h2>
+      <p class="lead" data-i18n="l_compat"></p></div>
+      <a class="btn ghost sm" href="#juegos" data-i18n="see_all"></a>
     </div>
     <div class="rail"><div class="track" id="track"></div></div>
   </section>
 
   <section class="wrap">
-    <span class="eyebrow">Por qué Coreus</span>
-    <h2 class="h2">Todo lo que tenemos</h2>
-    <p class="lead" style="margin-bottom:34px">Pensado para que solo tengas que abrirlo y jugar.</p>
+    <span class="eyebrow" data-i18n="eb_why"></span>
+    <h2 class="h2" data-i18n="h_why"></h2>
+    <p class="lead" style="margin-bottom:34px" data-i18n="l_why"></p>
     <div class="feats">
-      <div class="box"><div class="ico">⚡</div><h3>Ligero y rápido</h3><p>Arranca en segundos y casi no consume recursos de tu PC.</p></div>
-      <div class="box"><div class="ico">🎮</div><h3>Todos en uno</h3><p>Un solo programa para todos los juegos compatibles.</p></div>
-      <div class="box"><div class="ico">🔄</div><h3>Actualizaciones</h3><p>Cada vez que un juego se actualiza, Coreus también. Lo ves en el estado de cada juego.</p></div>
-      <div class="box"><div class="ico">🎨</div><h3>Interfaz limpia</h3><p>Menú claro, todo a un clic. Sin configuraciones raras.</p></div>
-      <div class="box"><div class="ico">🔑</div><h3>Licencia al instante</h3><p>Pagas y recibes tu key al momento para empezar a usarlo.</p></div>
-      <div class="box"><div class="ico">💬</div><h3>Soporte real</h3><p>Un equipo que te responde por Discord si algo no va.</p></div>
+      <div class="box"><div class="ico">⚡</div><h3 data-i18n="f1_t"></h3><p data-i18n="f1_p"></p></div>
+      <div class="box"><div class="ico">🎯</div><h3 data-i18n="f2_t"></h3><p data-i18n="f2_p"></p></div>
+      <div class="box"><div class="ico">🪟</div><h3 data-i18n="f3_t"></h3><p data-i18n="f3_p"></p></div>
+      <div class="box"><div class="ico">🎨</div><h3 data-i18n="f4_t"></h3><p data-i18n="f4_p"></p></div>
+      <div class="box"><div class="ico">🔑</div><h3 data-i18n="f5_t"></h3><p data-i18n="f5_p"></p></div>
+      <div class="box"><div class="ico">💬</div><h3 data-i18n="f6_t"></h3><p data-i18n="f6_p"></p></div>
     </div>
   </section>
 
   <section class="wrap">
     <div class="band">
-      <h3>Una licencia.<br>Todos tus juegos.</h3>
-      <div class="stat"><b id="count2"></b><span>Juegos compatibles</span></div>
-      <div class="stat"><b>24/7</b><span>Soporte</span></div>
-      <div class="stat"><b>1</b><span>Programa</span></div>
+      <h3 data-i18n="band"></h3>
+      <div class="stat"><b id="count2"></b><span data-i18n="st_games"></span></div>
+      <div class="stat"><b>24/7</b><span data-i18n="st_support"></span></div>
+      <div class="stat"><b>3</b><span data-i18n="st_programs"></span></div>
     </div>
   </section>
 
   <section>
-    <div class="wrap head"><div><span class="eyebrow">Feedback de nuestra comunidad</span><h2 class="h2">Opiniones de clientes</h2>
-    <p class="lead">Lo que dicen los usuarios de Coreus HWID.</p></div>
-    <a class="btn ghost sm" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener">Deja tu opinión ↗</a></div>
+    <div class="wrap head"><div><span class="eyebrow" data-i18n="eb_reviews"></span><h2 class="h2" data-i18n="h_reviews"></h2>
+    <p class="lead" data-i18n="l_reviews"></p></div>
+    <a class="btn ghost sm" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener" data-i18n="leave_review"></a></div>
     <div id="reviews"></div>
   </section>
 
   <section class="wrap">
-    <div class="head"><div><span class="eyebrow">Lo esencial</span><h2 class="h2">Compra y soporte</h2></div>
-    <a class="btn ghost sm" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener">Hablar con soporte ↗</a></div>
+    <div class="head"><div><span class="eyebrow" data-i18n="eb_faq"></span><h2 class="h2" data-i18n="h_faq"></h2></div>
+    <a class="btn ghost sm" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener" data-i18n="talk_support"></a></div>
     <div class="faq">
-      <details><summary><span class="n">01</span>¿Cómo compro?</summary><p>Coreus HWID todavía no está a la venta. Cuando se abra, podrás comprarlo desde la Tienda.</p></details>
-      <details><summary><span class="n">02</span>¿Cómo recibo mi key?</summary><p>Al confirmarse el pago te llega tu key para activar Coreus.</p></details>
-      <details><summary><span class="n">03</span>¿Cómo lo descargo?</summary><p>Con tu key activa tienes acceso a la descarga desde nuestro Discord.</p></details>
-      <details><summary><span class="n">04</span>¿Tienes un problema?</summary><p>Abre un ticket en Discord y el equipo de soporte te ayuda.</p></details>
+      <details><summary><span class="n">01</span><span data-i18n="q1"></span></summary><p data-i18n="a1"></p></details>
+      <details><summary><span class="n">02</span><span data-i18n="q2"></span></summary><p data-i18n="a2"></p></details>
+      <details><summary><span class="n">03</span><span data-i18n="q3"></span></summary><p data-i18n="a3"></p></details>
+      <details><summary><span class="n">04</span><span data-i18n="q4"></span></summary><p data-i18n="a4"></p></details>
     </div>
+  </section>
+</div>
+
+<!-- ============ PROGRAMAS ============ -->
+<div class="view" id="v-programas">
+  <section class="wrap">
+    <div class="head"><div><span class="eyebrow" data-i18n="eb_programs"></span><h2 class="h2" data-i18n="h_programs"></h2>
+    <p class="lead" data-i18n="l_programs"></p></div></div>
+    <div class="progs" id="progs"></div>
   </section>
 </div>
 
 <!-- ============ TIENDA ============ -->
 <div class="view" id="v-tienda">
   <section class="wrap">
-    <div class="prod">
-      <img class="logo" src="logo.png" alt="Coreus HWID">
-      <div>
-        <span class="soon">Próximamente</span>
-        <h3>Coreus HWID</h3>
-        <p>Un solo programa compatible con todos estos juegos. La venta todavía no está abierta — muy pronto podrás comprarlo aquí.</p>
-        <div class="mini" id="mini"></div>
-        <button class="btn" disabled>🛒 Comprar — próximamente</button>
-        <a class="btn ghost" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener" style="margin-left:8px">Avisarme en Discord ↗</a>
-      </div>
-    </div>
+    <div class="head"><div><span class="eyebrow" data-i18n="eb_shop"></span><h2 class="h2" data-i18n="h_shop"></h2>
+    <p class="lead" data-i18n="l_shop"></p></div></div>
+    <div class="shop" id="shop"></div>
   </section>
 </div>
 
 <!-- ============ JUEGOS ============ -->
 <div class="view" id="v-juegos">
   <section class="wrap">
-    <div class="head"><div><span class="eyebrow">Juegos</span><h2 class="h2">Compatible con</h2>
-    <p class="lead">Todos los juegos con los que funciona Coreus y su estado actual.</p></div></div>
+    <div class="head"><div><span class="eyebrow" data-i18n="eb_games"></span><h2 class="h2" data-i18n="h_games"></h2>
+    <p class="lead" data-i18n="l_games"></p></div></div>
     <div class="grid" id="grid"></div>
   </section>
 </div>
 </main>
 
-<footer><div class="wrap"><span class="brand" style="font-size:16px"><img src="logo.png" alt="" style="width:28px;height:28px">COREUS</span><span>© <span id="yr"></span> Coreus. Todos los derechos reservados.</span></div></footer>
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito">
+  <h3><span data-i18n="cart"></span><button id="cartX" aria-label="Cerrar">✕</button></h3>
+  <div class="items" id="items"></div>
+  <div class="sum">
+    <div class="tot"><span data-i18n="cart_total"></span><span data-i18n="soon"></span></div>
+    <button class="btn" disabled data-i18n="cart_pay"></button>
+    <p data-i18n="cart_soon"></p>
+    <a class="btn ghost sm" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener" data-i18n="go_discord"></a>
+  </div>
+</aside>
 
+<footer><div class="wrap"><span class="brand" style="font-size:16px"><img src="logo.png" alt="" style="width:28px;height:28px">COREUS</span><span>© <span id="yr"></span> Coreus. <span data-i18n="rights"></span></span></div></footer>
+
+<script src="i18n.js"></script>
 <script>
 // ===== Edita aquí =====
-// img: portada vertical 600x900 en public/img/ ; c1/c2: colores si no hay imagen
-const GAMES = [
-  {n:"Rob Run",      g:"Kefir",            img:"img/robrun.jpg",    c1:"#ff3b3b",c2:"#3b0a6e"},
-  {n:"Valorant",     g:"Riot Games",        img:"img/valorant.jpg",  c1:"#ff4655",c2:"#0f1923"},
-  {n:"Fortnite",     g:"Epic Games",        img:"img/fortnite.jpg",  c1:"#2bb6ff",c2:"#7a1fd1"},
-  {n:"Warzone",      g:"Call of Duty",      img:"img/warzone.jpg",          c1:"#7ad35a",c2:"#111"},
-  {n:"League of Legends", g:"Riot Games",   img:"img/lol.jpg",       c1:"#c8aa6e",c2:"#0a1428"},
-  {n:"The Finals",   g:"Embark Studios",    img:"img/thefinals.jpg",          c1:"#ff2d55",c2:"#1a1a1a"},
-  {n:"Arc Raiders",  g:"Embark Studios",    img:"img/arcraiders.jpg",          c1:"#ffb400",c2:"#1b2a3a"},
-  {n:"PUBG",         g:"Battlegrounds",     img:"img/pubg.jpg",           c1:"#f2a900",c2:"#222"},
-  {n:"Apex Legends", g:"Respawn",           img:"img/apex.jpg",          c1:"#da292a",c2:"#1b1b1b"},
-  {n:"Rainbow Six Siege", g:"Ubisoft",      img:"img/r6.jpg",           c1:"#3e8ede",c2:"#0b0f17"},
-  {n:"Rust",         g:"Facepunch",         img:"img/rust.jpg",           c1:"#ce412b",c2:"#1d1410"},
+const YOUTUBE = "";  // enlace del video/canal de YouTube; vacío = "próximamente"
+const GAMES = [ // portada vertical 600x900 en public/img/
+  {n:"Rob Run", g:"Kefir", img:"img/robrun.jpg"},
+  {n:"Valorant", g:"Riot Games", img:"img/valorant.jpg"},
+  {n:"Fortnite", g:"Epic Games", img:"img/fortnite.jpg"},
+  {n:"Warzone", g:"Call of Duty", img:"img/warzone.jpg"},
+  {n:"League of Legends", g:"Riot Games", img:"img/lol.jpg"},
+  {n:"The Finals", g:"Embark Studios", img:"img/thefinals.jpg"},
+  {n:"Arc Raiders", g:"Embark Studios", img:"img/arcraiders.jpg"},
+  {n:"PUBG", g:"Battlegrounds", img:"img/pubg.jpg"},
+  {n:"Apex Legends", g:"Respawn", img:"img/apex.jpg"},
+  {n:"Rainbow Six Siege", g:"Ubisoft", img:"img/r6.jpg"},
+  {n:"Rust", g:"Facepunch", img:"img/rust.jpg"},
 ];
+const GH = "https://github.com/cristiancordova1207/";
+const PROGRAMS = [ // d/f = clave de texto en i18n.js
+  {id:"crosshair", name:"Coreus", accent:"Crosshair", d:"p_cross_d", f:"p_cross_f", shots:["img/prog/x1.jpg","img/prog/x2.jpg","img/prog/x3.jpg"],
+   dl:GH+"Coreus-Crosshair/releases/download/v1.0.0/Coreus-Crosshair.exe", gh:GH+"Coreus-Crosshair"},
+  {id:"scope", name:"Coreus", accent:"Scope", d:"p_scope_d", f:"p_scope_f", shots:["img/prog/s1.jpg","img/prog/s2.jpg"],
+   dl:GH+"Coreus-Scope/releases/download/v1.0.0/Coreus-Scope.exe", gh:GH+"Coreus-Scope"},
+  {id:"hwid", name:"Coreus", accent:"HWID · Test Lab", lab:true, d:"p_hwid_d", f:"p_hwid_f", shots:["img/prog/h1.jpg","img/prog/h2.jpg","img/prog/h3.jpg"],
+   dl:GH+"Coreus-HWID/releases/download/v2.1.0/Test-Lab-Coreus.exe", gh:GH+"Coreus-HWID"},
+];
+const REGIONS = [["mx","México","es"],["es","España","es"],["us","Estados Unidos","en"],["br","Brasil","pt"],["fr","Francia","fr"],["de","Alemania","de"]];
+const DISCORD = "https://discord.gg/T652NEVQJh";
 // ======================
 
-const $ = s => document.querySelector(s);
-const art = g => `<div class="art" style="background:radial-gradient(circle at 30% 20%,${g.c1}cc,transparent 60%),linear-gradient(160deg,${g.c1},${g.c2} 75%)">${g.n}</div>`;
-// si la imagen no carga, queda la tarjeta de color con el nombre
-const pic = g => `${art(g)}<img src="${g.img}" alt="${g.n}" loading="lazy" style="position:relative" onerror="this.remove()">`;
-const card = g => `<a class="game" href="#tienda"><span class="badge">Online</span>${pic(g)}<div class="shade"></div><div class="name">${g.n}<small>${g.g}</small></div></a>`;
-
-$("#count").textContent = $("#count2").textContent = GAMES.length;
-$("#yr").textContent = new Date().getFullYear();
-$("#track").innerHTML = (GAMES.map(card).join("")).repeat(2);
-$("#grid").innerHTML = GAMES.map(card).join("");
-
-// Opiniones: se añaden desde /admin y se leen de /api/reviews
-const COLS = ["#7c3aed,#c026d3","#f59e0b,#ea580c","#6366f1,#3b82f6","#ec4899,#8b5cf6","#10b981,#0ea5e9"];
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-const stars = e => `<div class="st">${[1,2,3,4,5].map(i=>`<i class="${i>e?"off":""}">★</i>`).join("")}</div>`;
-const rev = (r,i) => `<div class="rev"><div class="who"><div class="av" style="background:linear-gradient(135deg,${COLS[i%COLS.length]})">${esc(r.n.slice(0,2).toUpperCase())}</div><div><b>${esc(r.n)} <img src="https://flagcdn.com/w40/${esc(r.c)}.png" alt=""></b><small>✓ Verificado</small></div></div>${stars(r.e)}<p>${esc(r.t)}</p></div>`;
-fetch("/api/reviews").then(r => r.ok ? r.json() : []).catch(() => []).then(all => {
-  if (!all.length) return $("#reviews").innerHTML = `<div class="wrap"><div class="empty">${stars(5)}<h3>Todavía no hay opiniones</h3><p>Coreus HWID sale muy pronto. Cuando lo pruebes, deja tu opinión en nuestro Discord.</p><a class="btn" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener">Ir al Discord ↗</a></div></div>`;
-  const set = all.map(rev).join("");
-  $("#reviews").innerHTML = `<div class="rail"><div class="revs">${set.repeat(2 * Math.ceil(6 / all.length))}</div></div>`;
+const flagUrl = c => `https://flagcdn.com/w80/${c}.png`;
+let region = localStorage.coreusRegion || ({en:"us",pt:"br",fr:"fr",de:"de"}[navigator.language.slice(0,2)] || "mx");
+const lang = () => (REGIONS.find(r => r[0] === region) || REGIONS[0])[2];
+const t = k => I18N[lang()][k] ?? I18N.es[k] ?? k;
+let cart = JSON.parse(localStorage.coreusCart || "[]").filter(id => PROGRAMS.some(p => p.id === id));
+
+// --- juegos ---
+const card = g => `<div class="game"><span class="badge">Online</span><img src="${g.img}" alt="${esc(g.n)}" loading="lazy"><div class="shade"></div><div class="name">${esc(g.n)}<small>${esc(g.g)}</small></div></div>`;
+$("#track").innerHTML = GAMES.map(card).join("").repeat(2);
+$("#grid").innerHTML = GAMES.map(card).join("");
+$("#count2").textContent = GAMES.length;
+$("#yr").textContent = new Date().getFullYear();
+
+// --- programas y tienda (se repintan al cambiar idioma) ---
+const inCart = id => cart.includes(id);
+const addBtn = (p, cls="btn") => `<button class="${cls}" data-add="${p.id}">${inCart(p.id) ? t("added") : t("add")}</button>`;
+const tags = p => `<div class="tags"><span>🪟 ${t("tag_win")}</span><span>📦 ${t("tag_portable")}</span><span>🔑 ${t("tag_key")}</span>${p.lab ? `<span class="lab">🧪 ${t("tag_lab")}</span>` : ""}</div>`;
+function renderPrograms(){
+  $("#progs").innerHTML = PROGRAMS.map(p => `
+    <article class="pg" id="p-${p.id}">
+      <div>
+        <button class="main" data-zoom="${p.shots[0]}"><img src="${p.shots[0]}" alt="${p.name} ${p.accent}"></button>
+        <div class="thumbs">${p.shots.map((s,i)=>`<button class="${i?"":"on"}" data-shot="${s}"><img src="${s}" alt="" loading="lazy"></button>`).join("")}</div>
+      </div>
+      <div>
+        <div class="top"><img src="logo.png" alt=""><h3>${p.name} <span>${p.accent}</span></h3></div>
+        <p>${t(p.d)}</p>
+        <ul>${t(p.f).map(x=>`<li>${x}</li>`).join("")}</ul>
+        ${tags(p)}
+        <div class="acts"><a class="btn" href="${p.dl}">${t("download")}</a><a class="btn ghost" href="${p.gh}" target="_blank" rel="noopener">${t("github")}</a>${addBtn(p,"btn ghost")}</div>
+      </div>
+    </article>`).join("");
+  $("#shop").innerHTML = PROGRAMS.map(p => `
+    <div class="sc"><div class="ph"><span class="soon">${t("soon")}</span><img src="${p.shots[0]}" alt=""></div>
+      <div class="bd"><h3>${p.name} ${p.accent}</h3><p>${t(p.d)}</p>
+        <div class="row">${t("price")} <b>${t("soon")}</b></div>
+        ${addBtn(p)}<a class="btn ghost sm" href="#p-${p.id}" data-goto="${p.id}">${t("nav_programs")} →</a></div></div>`).join("");
+}
+$("#progs").onclick = e => {
+  const th = e.target.closest("[data-shot]");
+  if (th) { const pg = th.closest(".pg"); pg.querySelector(".main img").src = th.dataset.shot; pg.querySelector(".main").dataset.zoom = th.dataset.shot;
+    pg.querySelectorAll(".thumbs button").forEach(b => b.classList.toggle("on", b === th)); }
+  const z = e.target.closest("[data-zoom]"); if (z) zoom(z.dataset.zoom);
+};
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-add]"); if (a) { toggleCart(a.dataset.add); }
+  const g = e.target.closest("[data-goto]"); if (g) { e.preventDefault(); location.hash = "programas"; setTimeout(() => $("#p-"+g.dataset.goto)?.scrollIntoView({behavior:"smooth"}), 60); }
 });
 
-$("#mini").innerHTML = GAMES.map(g=>`<span>${g.n}</span>`).join("");
-
-// rutas
-function route(){
-  const v = (location.hash.slice(1) || "inicio");
-  const view = $("#v-"+v) ? v : "inicio";
-  document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.id==="v-"+view));
-  document.querySelectorAll(".nav ul a").forEach(a=>a.classList.toggle("on",a.dataset.v===view));
-  $("#nav").classList.remove("open");
-  scrollTo({top:0});
+// --- carrito (sin precios todavía: solo guarda qué programas quiere) ---
+function toggleCart(id){ cart = inCart(id) ? cart.filter(x => x !== id) : [...cart, id]; saveCart(); renderPrograms(); if (inCart(id)) openCart(true); }
+function saveCart(){
+  localStorage.coreusCart = JSON.stringify(cart);
+  $("#cartN").hidden = !cart.length; $("#cartN").textContent = cart.length;
+  $("#items").innerHTML = cart.length ? cart.map(id => { const p = PROGRAMS.find(x => x.id === id);
+    return `<div class="it"><img src="logo.png" alt=""><div><b>${p.name} ${p.accent}</b><small>${t("price")}: ${t("soon")}</small></div><button data-add="${id}">${t("remove")}</button></div>`; }).join("")
+    : `<p class="muted">${t("cart_empty")}</p>`;
 }
-addEventListener("hashchange", route); route();
+const openCart = on => { $("#drawer").classList.toggle("on", on); $("#veil").classList.toggle("on", on); };
+$("#cartBtn").onclick = () => openCart(true);
+$("#cartX").onclick = $("#veil").onclick = () => openCart(false);
 
-// nieve
+// --- lightbox ---
+function zoom(src){ const d = document.createElement("div"); d.className = "lb"; d.innerHTML = `<img src="${esc(src)}" alt="">`; d.onclick = () => d.remove(); document.body.append(d); }
+addEventListener("keydown", e => { if (e.key === "Escape") { $(".lb")?.remove(); openCart(false); regOpen(false); } });
+
+// --- YouTube ---
+if (YOUTUBE) $("#yt").href = YOUTUBE;
+else { $("#yt").setAttribute("aria-disabled","true"); $("#yt").onclick = e => e.preventDefault(); }
+
+// --- región e idioma ---
+const regOpen = on => { $("#regPop").hidden = !on; $("#regBtn").setAttribute("aria-expanded", on); };
+$("#regBtn").onclick = () => regOpen($("#regPop").hidden);
+document.addEventListener("click", e => { if (!e.target.closest(".region")) regOpen(false); });
+$("#regList").onclick = e => { const b = e.target.closest("[data-r]"); if (!b) return; region = b.dataset.r; localStorage.coreusRegion = region; regOpen(false); applyLang(); };
+function applyLang(){
+  document.documentElement.lang = lang();
+  $$("[data-i18n]").forEach(el => el.innerHTML = t(el.dataset.i18n));
+  $("#pill").textContent = t("pill").replace("{n}", GAMES.length);
+  $("#regFlag").src = flagUrl(region);
+  $("#regList").innerHTML = REGIONS.map(([c,n]) => `<button data-r="${c}" class="${c===region?"on":""}"><img src="${flagUrl(c)}" alt="">${n}</button>`).join("");
+  $("#yt").title = YOUTUBE ? "YouTube" : t("youtube_soon");
+  renderPrograms(); saveCart(); loadReviews();
+}
+
+// --- opiniones (se gestionan desde Stats Fluxy) ---
+const COLS = ["#7c3aed,#c026d3","#f59e0b,#ea580c","#6366f1,#3b82f6","#ec4899,#8b5cf6","#10b981,#0ea5e9"];
+const stars = e => `<div class="st">${[1,2,3,4,5].map(i=>`<i class="${i>e?"off":""}">★</i>`).join("")}</div>`;
+const rev = (r,i) => `<div class="rev"><div class="who"><div class="av" style="background:linear-gradient(135deg,${COLS[i%COLS.length]})">${esc(r.n.slice(0,2).toUpperCase())}</div><div><b>${esc(r.n)} <img src="https://flagcdn.com/w40/${esc(r.c)}.png" alt=""></b><small>${t("verified")}</small></div></div>${stars(r.e)}${r.p ? `<span class="tagp">🛒 ${t("bought")} ${esc(r.p)}</span>` : ""}<p>${esc(r.t)}</p>${(r.i||[]).length ? `<div class="shots">${r.i.map(id=>`<button data-zoom="/api/img?id=${esc(id)}"><img src="/api/img?id=${esc(id)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}</div>`;
+let reviews = null;
+function loadReviews(){
+  if (!reviews) return fetch("/api/reviews").then(r => r.ok ? r.json() : []).catch(() => []).then(all => { reviews = all; loadReviews(); });
+  $("#reviews").innerHTML = !reviews.length
+    ? `<div class="wrap"><div class="empty">${stars(5)}<h3>${t("no_reviews")}</h3><p>${t("no_reviews_p")}</p><a class="btn" href="${DISCORD}" target="_blank" rel="noopener">${t("go_discord")}</a></div></div>`
+    : `<div class="rail"><div class="revs">${reviews.map(rev).join("").repeat(2 * Math.ceil(6 / reviews.length))}</div></div>`;
+}
+$("#reviews").onclick = e => { const z = e.target.closest("[data-zoom]"); if (z) zoom(z.dataset.zoom); };
+
+// --- rutas ---
+function route(){
+  const v = location.hash.slice(1) || "inicio";
+  const view = $("#v-"+v) ? v : "inicio";
+  $$(".view").forEach(el => el.classList.toggle("on", el.id === "v-"+view));
+  $$(".nav ul a").forEach(a => a.classList.toggle("on", a.dataset.v === view));
+  $("#nav").classList.remove("open");
+  if ($("#v-"+v)) scrollTo({top:0});
+}
+addEventListener("hashchange", route);
+applyLang(); route();
+
+// --- nieve ---
 const cv = $("#snow"), cx = cv.getContext("2d"); let W,H,flakes;
 function size(){ W=cv.width=innerWidth; H=cv.height=innerHeight;
   flakes = Array.from({length:Math.min(90,W/14)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,s:Math.random()*.6+.2,d:Math.random()*Math.PI*2})); }
