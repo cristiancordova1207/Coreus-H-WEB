@@ -34,6 +34,7 @@ header{position:sticky;top:14px;z-index:20;margin-top:14px}
 .brand{display:flex;align-items:center;gap:10px;font-family:Archivo;font-weight:900;font-size:20px;letter-spacing:.5px}
 .brand img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(180,77,255,.6))}
 .nav ul{display:flex;gap:6px;list-style:none;margin:0 auto}
+.nav .btn.ghost.sm{margin-right:-18px}
 .nav ul a{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute);padding:9px 16px;border-radius:999px;transition:.2s}
 .nav ul a:hover{color:var(--txt)}
 .nav ul a.on{color:#fff;background:linear-gradient(180deg,rgba(180,77,255,.28),rgba(124,44,255,.18));box-shadow:inset 0 0 0 1px rgba(180,77,255,.45)}
@@ -114,35 +115,17 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{padding:0 18px 18px 58px;color:var(--mute);line-height:1.6;font-size:14.5px}
 
 /* SHOP */
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
-.chip{cursor:pointer;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--mute);font:600 13px Inter;padding:9px 15px;border-radius:999px;transition:.2s}
-.chip:hover{color:#fff}
-.chip.on{color:#fff;border-color:var(--p1);background:rgba(180,77,255,.18)}
-.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
-.prod{display:flex;flex-direction:column;border-radius:var(--r);background:linear-gradient(180deg,#1a0d2b,#110820);border:1px solid var(--line);overflow:hidden;transition:.35s}
-.prod:hover{transform:translateY(-6px);border-color:var(--p1);box-shadow:0 18px 44px rgba(150,50,255,.35)}
-.prod .top{position:relative;height:150px;overflow:hidden}
-.prod .top img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
-.prod .top .art{font-size:24px}
-.prod .top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#1a0d2b)}
-.prod .body{padding:18px;display:flex;flex-direction:column;gap:14px;flex:1}
-.prod h3{font-size:18px;font-weight:800}
-.row{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--mute);padding-bottom:14px;border-bottom:1px solid var(--line)}
-.stars{color:#ffc93b;letter-spacing:2px}
-.ok{color:var(--ok);font-weight:600}
-.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.plan{cursor:pointer;border:1px solid var(--line2);background:rgba(0,0,0,.25);color:var(--mute);border-radius:9px;padding:7px 0;font:700 11.5px Inter;text-align:center;transition:.2s}
-.plan.on{color:#fff;border-color:var(--p1);background:rgba(180,77,255,.22)}
-.price{display:flex;align-items:baseline;gap:6px;font-size:12px;color:var(--mute);letter-spacing:1px;text-transform:uppercase}
-.price b{font-size:30px;color:#fff;letter-spacing:0;text-transform:none}
-.price em{font-style:normal;color:var(--ok);font-weight:700;font-size:14px}
-.prod .btn{margin-top:auto}
-.cartbar{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);z-index:30;display:flex;align-items:center;gap:18px;padding:12px 12px 12px 22px;border-radius:999px;
-  background:rgba(22,11,38,.92);backdrop-filter:blur(14px);border:1px solid var(--p1);box-shadow:0 16px 50px rgba(150,50,255,.45);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
-.cartbar.show{transform:translate(-50%,0)}
-.cartbar span{font-size:14px;color:var(--mute)}
-.cartbar strong{color:#fff}
-.pay{display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap;color:var(--dim);font:700 14px Archivo;letter-spacing:.5px;margin-top:34px}
+.prod{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding:44px;border-radius:26px;border:1px solid var(--line2);
+  background:radial-gradient(500px 300px at 20% 30%,rgba(180,77,255,.25),transparent 70%),linear-gradient(160deg,#1c0d30,#0f0719)}
+.prod .logo{width:100%;max-width:340px;margin:auto;filter:drop-shadow(0 0 40px rgba(180,77,255,.55));animation:float 6s ease-in-out infinite}
+.prod h3{font-size:clamp(32px,4vw,46px);font-weight:900;letter-spacing:-1px;margin:12px 0}
+.prod p{color:var(--mute);line-height:1.6;margin-bottom:22px}
+.soon{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:6px 12px;border-radius:999px;color:#fff;
+  background:linear-gradient(180deg,#ffb54a,#e07b00);box-shadow:0 4px 16px rgba(255,174,59,.4)}
+.mini{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.mini span{font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.mini span::before{content:"✓ ";color:var(--ok)}
+.btn[disabled]{cursor:not-allowed;opacity:.55;transform:none;box-shadow:none}
 
 footer{border-top:1px solid var(--line);margin-top:60px;padding:40px 0;color:var(--dim);font-size:13px}
 footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -154,7 +137,8 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
   .nav.open ul{display:flex}
   .nav .btn.sm{display:none}
   .feats,.faq{grid-template-columns:1fr}
-  .band{grid-template-columns:1fr}
+  .band,.prod{grid-template-columns:1fr}
+  .prod{padding:28px}
   .game{width:160px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -172,7 +156,8 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
       <li><a href="#tienda" data-v="tienda">Tienda</a></li>
       <li><a href="#juegos" data-v="juegos">Juegos</a></li>
     </ul>
-    <a class="btn sm" href="#tienda">🛒 Comprar</a>
+    <a class="btn ghost sm" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener">Discord</a>
+    <a class="btn sm" href="#tienda">🛒 Comprar Coreus HWID</a>
   </nav>
 </header>
 
@@ -185,15 +170,16 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
     <h1>COREUS</h1>
     <p>Un solo programa para todos tus juegos. Instálalo una vez, elige tu juego y listo — rápido, ligero y siempre actualizado.</p>
     <div class="cta">
-      <a class="btn" href="#tienda">Ver planes →</a>
+      <a class="btn" href="#tienda">Comprar Coreus HWID →</a>
       <a class="btn ghost" href="#juegos">Juegos compatibles</a>
+      <a class="btn ghost" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener">Únete al Discord ↗</a>
     </div>
   </section>
 
   <section style="padding-top:20px">
     <div class="wrap head">
       <div><span class="eyebrow">Compatibilidad</span><h2 class="h2">Juegos soportados</h2>
-      <p class="lead">Coreus funciona con estos juegos. Pasa el ratón para pausar.</p></div>
+      <p class="lead">Coreus HWID es compatible con todos estos juegos.</p></div>
       <a class="btn ghost sm" href="#juegos">Ver todos →</a>
     </div>
     <div class="rail"><div class="track" id="track"></div></div>
@@ -205,7 +191,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
     <p class="lead" style="margin-bottom:34px">Pensado para que solo tengas que abrirlo y jugar.</p>
     <div class="feats">
       <div class="box"><div class="ico">⚡</div><h3>Ligero y rápido</h3><p>Arranca en segundos y casi no consume recursos de tu PC.</p></div>
-      <div class="box"><div class="ico">🎮</div><h3>11 juegos en uno</h3><p>Una sola licencia para todos los juegos compatibles. Sin pagar por cada uno.</p></div>
+      <div class="box"><div class="ico">🎮</div><h3>Todos en uno</h3><p>Un solo programa para todos los juegos compatibles.</p></div>
       <div class="box"><div class="ico">🔄</div><h3>Actualizaciones</h3><p>Cada vez que un juego se actualiza, Coreus también. Lo ves en el estado de cada juego.</p></div>
       <div class="box"><div class="ico">🎨</div><h3>Interfaz limpia</h3><p>Menú claro, todo a un clic. Sin configuraciones raras.</p></div>
       <div class="box"><div class="ico">🔑</div><h3>Licencia al instante</h3><p>Pagas y recibes tu key al momento para empezar a usarlo.</p></div>
@@ -218,15 +204,15 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
       <h3>Una licencia.<br>Todos tus juegos.</h3>
       <div class="stat"><b id="count2"></b><span>Juegos compatibles</span></div>
       <div class="stat"><b>24/7</b><span>Soporte</span></div>
-      <div class="stat"><b>4</b><span>Planes</span></div>
+      <div class="stat"><b>1</b><span>Programa</span></div>
     </div>
   </section>
 
   <section class="wrap">
     <div class="head"><div><span class="eyebrow">Lo esencial</span><h2 class="h2">Compra y soporte</h2></div>
-    <a class="btn ghost sm" href="#" data-discord>Hablar con soporte ↗</a></div>
+    <a class="btn ghost sm" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener">Hablar con soporte ↗</a></div>
     <div class="faq">
-      <details><summary><span class="n">01</span>¿Cómo compro?</summary><p>Ve a la Tienda, elige tu juego y el plan (1 día, 7 días, 30 días o de por vida) y pulsa Ir a pagar.</p></details>
+      <details><summary><span class="n">01</span>¿Cómo compro?</summary><p>Coreus HWID todavía no está a la venta. Cuando se abra, podrás comprarlo desde la Tienda.</p></details>
       <details><summary><span class="n">02</span>¿Cómo recibo mi key?</summary><p>Al confirmarse el pago te llega tu key para activar Coreus.</p></details>
       <details><summary><span class="n">03</span>¿Cómo lo descargo?</summary><p>Con tu key activa tienes acceso a la descarga desde nuestro Discord.</p></details>
       <details><summary><span class="n">04</span>¿Tienes un problema?</summary><p>Abre un ticket en Discord y el equipo de soporte te ayuda.</p></details>
@@ -237,11 +223,17 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
 <!-- ============ TIENDA ============ -->
 <div class="view" id="v-tienda">
   <section class="wrap">
-    <div class="head"><div><span class="eyebrow">Tienda</span><h2 class="h2">Elige tu juego y tu plan</h2>
-    <p class="lead">Selecciona la duración en cada tarjeta y añádela al carrito.</p></div></div>
-    <div class="filters" id="filters"></div>
-    <div class="products" id="products"></div>
-    <div class="pay"><span>VISA</span><span>Mastercard</span><span>PayPal</span><span>Mercado Pago</span><span>Binance</span></div>
+    <div class="prod">
+      <img class="logo" src="logo.png" alt="Coreus HWID">
+      <div>
+        <span class="soon">Próximamente</span>
+        <h3>Coreus HWID</h3>
+        <p>Un solo programa compatible con todos estos juegos. La venta todavía no está abierta — muy pronto podrás comprarlo aquí.</p>
+        <div class="mini" id="mini"></div>
+        <button class="btn" disabled>🛒 Comprar — próximamente</button>
+        <a class="btn ghost" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener" style="margin-left:8px">Avisarme en Discord ↗</a>
+      </div>
+    </div>
   </section>
 </div>
 
@@ -255,18 +247,14 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
 </div>
 </main>
 
-<div class="cartbar" id="cartbar"><span>Carrito: <strong id="cartTxt"></strong></span><a class="btn sm" href="#" data-discord>Ir a pagar →</a></div>
-
 <footer><div class="wrap"><span class="brand" style="font-size:16px"><img src="logo.png" alt="" style="width:28px;height:28px">COREUS</span><span>© <span id="yr"></span> Coreus. Todos los derechos reservados.</span></div></footer>
 
 <script>
 // ===== Edita aquí =====
-const DISCORD = "#";                  // enlace de tu Discord / pago
-const PLANS = [["1 día",2],["7 días",8],["30 días",20],["Lifetime",60]]; // [nombre, USD]
 // img: portada (Steam) o archivo propio en la carpeta img/ ; c1/c2: colores si no hay imagen
 const S = id => `https://cdn.cloudflare.steamstatic.com/steam/apps/${id}/library_600x900.jpg`;
 const GAMES = [
-  {n:"Rob Run",      g:"Roblox",            img:"img/robrun.jpg",    c1:"#ff3b3b",c2:"#3b0a6e"},
+  {n:"Rob Run",      g:"Kefir",            img:"img/robrun.jpg",    c1:"#ff3b3b",c2:"#3b0a6e"},
   {n:"Valorant",     g:"Riot Games",        img:"img/valorant.jpg",  c1:"#ff4655",c2:"#0f1923"},
   {n:"Fortnite",     g:"Epic Games",        img:"img/fortnite.jpg",  c1:"#2bb6ff",c2:"#7a1fd1"},
   {n:"Warzone",      g:"Call of Duty",      img:S(1962663),          c1:"#7ad35a",c2:"#111"},
@@ -284,47 +272,14 @@ const $ = s => document.querySelector(s);
 const art = g => `<div class="art" style="background:radial-gradient(circle at 30% 20%,${g.c1}cc,transparent 60%),linear-gradient(160deg,${g.c1},${g.c2} 75%)">${g.n}</div>`;
 // si la imagen no carga, queda la tarjeta de color con el nombre
 const pic = g => `${art(g)}<img src="${g.img}" alt="${g.n}" loading="lazy" style="position:relative" onerror="this.remove()">`;
-const card = g => `<a class="game" href="#tienda" data-g="${g.n}"><span class="badge">Online</span>${pic(g)}<div class="shade"></div><div class="name">${g.n}<small>${g.g}</small></div></a>`;
+const card = g => `<a class="game" href="#tienda"><span class="badge">Online</span>${pic(g)}<div class="shade"></div><div class="name">${g.n}<small>${g.g}</small></div></a>`;
 
 $("#count").textContent = $("#count2").textContent = GAMES.length;
 $("#yr").textContent = new Date().getFullYear();
 $("#track").innerHTML = (GAMES.map(card).join("")).repeat(2);
 $("#grid").innerHTML = GAMES.map(card).join("");
-document.querySelectorAll("[data-discord]").forEach(a => a.href = DISCORD);
 
-// tienda
-let filter = "Todos", cart = [];
-$("#filters").innerHTML = ["Todos",...GAMES.map(g=>g.n)].map(n=>`<button class="chip" data-f="${n}">${n}</button>`).join("");
-function renderShop(){
-  document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.f===filter));
-  $("#products").innerHTML = GAMES.filter(g=>filter==="Todos"||g.n===filter).map((g,i)=>`
-    <div class="prod" data-n="${g.n}" data-p="0">
-      <div class="top"><span class="badge">Online</span>${pic(g)}</div>
-      <div class="body">
-        <h3>Coreus · ${g.n}</h3>
-        <div class="row"><span><span class="stars">★★★★★</span></span><span class="ok">● Disponible</span></div>
-        <div class="plans">${PLANS.map((p,j)=>`<button class="plan${j?"":" on"}" data-j="${j}">${p[0]}</button>`).join("")}</div>
-        <div class="price">Precio <b>${PLANS[0][1].toFixed(2)}</b><em>USD</em></div>
-        <button class="btn add">🛒 Añadir →</button>
-      </div>
-    </div>`).join("");
-}
-$("#filters").onclick = e => { if(e.target.dataset.f){ filter=e.target.dataset.f; renderShop(); } };
-$("#products").onclick = e => {
-  const prod = e.target.closest(".prod"); if(!prod) return;
-  if(e.target.classList.contains("plan")){
-    const j = +e.target.dataset.j; prod.dataset.p = j;
-    prod.querySelectorAll(".plan").forEach(b=>b.classList.toggle("on",+b.dataset.j===j));
-    prod.querySelector(".price b").textContent = PLANS[j][1].toFixed(2);
-  }
-  if(e.target.closest(".add")){
-    const p = PLANS[prod.dataset.p];
-    cart.push(p[1]);
-    $("#cartTxt").textContent = `${cart.length} producto${cart.length>1?"s":""} · ${cart.reduce((a,b)=>a+b,0).toFixed(2)} USD`;
-    $("#cartbar").classList.add("show");
-  }
-};
-renderShop();
+$("#mini").innerHTML = GAMES.map(g=>`<span>${g.n}</span>`).join("");
 
 // rutas
 function route(){
@@ -335,9 +290,6 @@ function route(){
   $("#nav").classList.remove("open");
   scrollTo({top:0});
 }
-document.addEventListener("click", e => { // clic en un juego -> tienda filtrada
-  const g = e.target.closest(".game"); if(g){ filter = g.dataset.g; renderShop(); }
-});
 addEventListener("hashchange", route); route();
 
 // nieve
