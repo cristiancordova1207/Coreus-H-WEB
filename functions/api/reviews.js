@@ -17,10 +17,10 @@ async function list(env) {
   return JSON.parse((await env.REVIEWS.get("reviews")) || "[]");
 }
 
-export default {
-  async fetch(req, env) {
+// Cloudflare Pages Function: responde en /api/reviews
+export async function onRequest({ request: req, env }) {
+  {
     const url = new URL(req.url);
-    if (url.pathname !== "/api/reviews") return env.ASSETS.fetch(req);
 
     if (req.method === "GET") return json(await list(env));
     // contraseña corta = adivinable: el panel no funciona hasta que tenga 16+ caracteres
@@ -47,5 +47,5 @@ export default {
       return json({ ok: true });
     }
     return json({ error: "Método no permitido" }, 405);
-  },
-};
+  }
+}
