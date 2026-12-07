@@ -113,8 +113,9 @@ section{padding:70px 0}
 .grid .game{width:auto}
 
 /* PROGRAMS */
-.progs{display:grid;gap:26px}
-.pg{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;padding:30px;border-radius:26px;border:1px solid var(--line2);
+.progs{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;align-items:start}
+.dl-note{font-size:13px;margin:12px 0 0!important;color:var(--dim)!important}
+.pg{display:grid;gap:24px;padding:26px;border-radius:26px;border:1px solid var(--line2);
   background:radial-gradient(500px 280px at 0% 0%,rgba(180,77,255,.2),transparent 70%),linear-gradient(160deg,#1a0c2c,#0e0718)}
 .pg .main{border-radius:16px;overflow:hidden;border:1px solid var(--line2);cursor:zoom-in;background:#0c0614}
 .pg .main img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
@@ -232,7 +233,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
   .nav ul{display:none;width:100%;flex-direction:column;order:5}
   .nav.open ul{display:flex}
   .tools{order:4;width:100%;justify-content:flex-end}
-  .pg{grid-template-columns:1fr}
+  .progs{grid-template-columns:1fr}
 }
 @media (max-width:760px){
   .feats,.faq,.band{grid-template-columns:1fr}
@@ -400,14 +401,10 @@ const GAMES = [ // portada vertical 600x900 en public/img/
   {n:"Rainbow Six Siege", g:"Ubisoft", img:"img/r6.jpg"},
   {n:"Rust", g:"Facepunch", img:"img/rust.jpg"},
 ];
-const GH = "https://github.com/cristiancordova1207/";
-const PROGRAMS = [ // d/f = clave de texto en i18n.js
-  {id:"crosshair", name:"Coreus", accent:"Crosshair", d:"p_cross_d", f:"p_cross_f", shots:["img/prog/x1.jpg","img/prog/x2.jpg","img/prog/x3.jpg"],
-   dl:GH+"Coreus-Crosshair/releases/download/v1.0.0/Coreus-Crosshair.exe", gh:GH+"Coreus-Crosshair"},
-  {id:"scope", name:"Coreus", accent:"Scope", d:"p_scope_d", f:"p_scope_f", shots:["img/prog/s1.jpg","img/prog/s2.jpg"],
-   dl:GH+"Coreus-Scope/releases/download/v1.0.0/Coreus-Scope.exe", gh:GH+"Coreus-Scope"},
-  {id:"hwid", name:"Coreus", accent:"HWID · Test Lab", lab:true, d:"p_hwid_d", f:"p_hwid_f", shots:["img/prog/h1.jpg","img/prog/h2.jpg","img/prog/h3.jpg"],
-   dl:GH+"Coreus-HWID/releases/download/v2.1.0/Test-Lab-Coreus.exe", gh:GH+"Coreus-HWID"},
+const PROGRAMS = [ // d/f = clave de texto en i18n.js; el primero es el principal
+  {id:"hwid", name:"Coreus", accent:"HWID", lab:true, d:"p_hwid_d", f:"p_hwid_f", shots:["img/prog/h1.jpg","img/prog/h2.jpg","img/prog/h3.jpg"]},
+  {id:"crosshair", name:"Coreus", accent:"Crosshair", d:"p_cross_d", f:"p_cross_f", shots:["img/prog/x1.jpg","img/prog/x2.jpg","img/prog/x3.jpg"]},
+  {id:"scope", name:"Coreus", accent:"Scope", d:"p_scope_d", f:"p_scope_f", shots:["img/prog/s1.jpg","img/prog/s2.jpg"]},
 ];
 const REGIONS = [["mx","México","es"],["es","España","es"],["us","Estados Unidos","en"],["br","Brasil","pt"],["fr","Francia","fr"],["de","Alemania","de"]];
 const DISCORD = "https://discord.gg/T652NEVQJh";
@@ -444,7 +441,7 @@ function renderPrograms(){
         <p>${t(p.d)}</p>
         <ul>${t(p.f).map(x=>`<li>${x}</li>`).join("")}</ul>
         ${tags(p)}
-        <div class="acts"><a class="btn" href="${p.dl}">${t("download")}</a><a class="btn ghost" href="${p.gh}" target="_blank" rel="noopener">${t("github")}</a>${addBtn(p,"btn ghost")}</div>
+        <div class="acts">${addBtn(p)}</div><p class="dl-note">${t("dl_after")}</p>
       </div>
     </article>`).join("");
   $("#shop").innerHTML = PROGRAMS.map(p => `
