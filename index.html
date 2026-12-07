@@ -103,6 +103,23 @@ section{padding:70px 0}
 .stat b{font-family:Archivo;font-size:32px;font-weight:900;display:block}
 .stat span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:1px}
 
+/* REVIEWS */
+.revs{display:flex;gap:18px;width:max-content;animation:scroll 60s linear infinite}
+.rail:hover .revs{animation-play-state:paused}
+.rev{width:340px;flex:none;padding:22px;border-radius:var(--r);border:1px solid var(--line2);background:linear-gradient(180deg,rgba(30,15,50,.7),rgba(14,7,24,.85))}
+.who{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:800 14px Archivo;color:#fff}
+.who b{font-family:Archivo;font-size:15px}
+.who small{display:block;color:var(--ok);font-size:11.5px;font-weight:600;margin-top:2px}
+.st{display:flex;gap:4px;margin-bottom:14px}
+.st i{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff;background:#00b67a}
+.st i.off{background:rgba(255,255,255,.08);color:var(--dim)}
+.rev p{color:#d9cdee;font-size:14.5px;line-height:1.55}
+.empty{text-align:center;padding:44px 24px;border-radius:22px;border:1px dashed var(--line2);background:rgba(20,11,32,.5)}
+.empty .st{justify-content:center}
+.empty h3{font-size:22px;font-weight:800;margin-bottom:8px}
+.empty p{color:var(--mute);margin-bottom:22px}
+
 /* FAQ */
 .faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 details{border:1px solid var(--line);border-radius:14px;background:rgba(20,11,32,.7);transition:border-color .2s}
@@ -208,6 +225,13 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
     </div>
   </section>
 
+  <section>
+    <div class="wrap head"><div><span class="eyebrow">Feedback de nuestra comunidad</span><h2 class="h2">Opiniones de clientes</h2>
+    <p class="lead">Lo que dicen los usuarios de Coreus HWID.</p></div>
+    <a class="btn ghost sm" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener">Deja tu opinión ↗</a></div>
+    <div id="reviews"></div>
+  </section>
+
   <section class="wrap">
     <div class="head"><div><span class="eyebrow">Lo esencial</span><h2 class="h2">Compra y soporte</h2></div>
     <a class="btn ghost sm" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener">Hablar con soporte ↗</a></div>
@@ -278,6 +302,15 @@ $("#count").textContent = $("#count2").textContent = GAMES.length;
 $("#yr").textContent = new Date().getFullYear();
 $("#track").innerHTML = (GAMES.map(card).join("")).repeat(2);
 $("#grid").innerHTML = GAMES.map(card).join("");
+
+// Opiniones REALES de clientes: copia aquí las que te dejen en Discord.
+// Ejemplo: {n:"bruno", f:"🇦🇷", e:5, t:"rápido y fácil de usar"}
+const REVIEWS = [];
+const COLS = ["#7c3aed,#c026d3","#f59e0b,#ea580c","#6366f1,#3b82f6","#ec4899,#8b5cf6","#10b981,#0ea5e9"];
+const stars = e => `<div class="st">${[1,2,3,4,5].map(i=>`<i class="${i>e?"off":""}">★</i>`).join("")}</div>`;
+$("#reviews").innerHTML = REVIEWS.length
+  ? `<div class="rail"><div class="revs">${REVIEWS.map((r,i)=>`<div class="rev"><div class="who"><div class="av" style="background:linear-gradient(135deg,${COLS[i%COLS.length]})">${r.n.slice(0,2).toUpperCase()}</div><div><b>${r.n} ${r.f||""}</b><small>✓ Cliente</small></div></div>${stars(r.e)}<p>${r.t}</p></div>`).join("").repeat(2)}</div></div>`
+  : `<div class="wrap"><div class="empty">${stars(5)}<h3>Todavía no hay opiniones</h3><p>Coreus HWID sale muy pronto. Cuando lo pruebes, deja tu opinión en nuestro Discord.</p><a class="btn" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener">Ir al Discord ↗</a></div></div>`;
 
 $("#mini").innerHTML = GAMES.map(g=>`<span>${g.n}</span>`).join("");
 
