@@ -277,20 +277,19 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
 
 <script>
 // ===== Edita aquí =====
-// img: portada (Steam) o archivo propio en la carpeta img/ ; c1/c2: colores si no hay imagen
-const S = id => `https://cdn.cloudflare.steamstatic.com/steam/apps/${id}/library_600x900.jpg`;
+// img: portada vertical 600x900 en public/img/ ; c1/c2: colores si no hay imagen
 const GAMES = [
   {n:"Rob Run",      g:"Kefir",            img:"img/robrun.jpg",    c1:"#ff3b3b",c2:"#3b0a6e"},
   {n:"Valorant",     g:"Riot Games",        img:"img/valorant.jpg",  c1:"#ff4655",c2:"#0f1923"},
   {n:"Fortnite",     g:"Epic Games",        img:"img/fortnite.jpg",  c1:"#2bb6ff",c2:"#7a1fd1"},
-  {n:"Warzone",      g:"Call of Duty",      img:S(1962663),          c1:"#7ad35a",c2:"#111"},
+  {n:"Warzone",      g:"Call of Duty",      img:"img/warzone.jpg",          c1:"#7ad35a",c2:"#111"},
   {n:"League of Legends", g:"Riot Games",   img:"img/lol.jpg",       c1:"#c8aa6e",c2:"#0a1428"},
-  {n:"The Finals",   g:"Embark Studios",    img:S(2073850),          c1:"#ff2d55",c2:"#1a1a1a"},
-  {n:"Arc Raiders",  g:"Embark Studios",    img:S(1808500),          c1:"#ffb400",c2:"#1b2a3a"},
-  {n:"PUBG",         g:"Battlegrounds",     img:S(578080),           c1:"#f2a900",c2:"#222"},
-  {n:"Apex Legends", g:"Respawn",           img:S(1172470),          c1:"#da292a",c2:"#1b1b1b"},
-  {n:"Rainbow Six Siege", g:"Ubisoft",      img:S(359550),           c1:"#3e8ede",c2:"#0b0f17"},
-  {n:"Rust",         g:"Facepunch",         img:S(252490),           c1:"#ce412b",c2:"#1d1410"},
+  {n:"The Finals",   g:"Embark Studios",    img:"img/thefinals.jpg",          c1:"#ff2d55",c2:"#1a1a1a"},
+  {n:"Arc Raiders",  g:"Embark Studios",    img:"img/arcraiders.jpg",          c1:"#ffb400",c2:"#1b2a3a"},
+  {n:"PUBG",         g:"Battlegrounds",     img:"img/pubg.jpg",           c1:"#f2a900",c2:"#222"},
+  {n:"Apex Legends", g:"Respawn",           img:"img/apex.jpg",          c1:"#da292a",c2:"#1b1b1b"},
+  {n:"Rainbow Six Siege", g:"Ubisoft",      img:"img/r6.jpg",           c1:"#3e8ede",c2:"#0b0f17"},
+  {n:"Rust",         g:"Facepunch",         img:"img/rust.jpg",           c1:"#ce412b",c2:"#1d1410"},
 ];
 // ======================
 
