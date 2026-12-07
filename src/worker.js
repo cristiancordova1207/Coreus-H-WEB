@@ -23,7 +23,8 @@ export default {
     if (url.pathname !== "/api/reviews") return env.ASSETS.fetch(req);
 
     if (req.method === "GET") return json(await list(env));
-    if (!env.ADMIN_KEY) return json({ error: "Falta configurar ADMIN_KEY" }, 503);
+    // contraseña corta = adivinable: el panel no funciona hasta que tenga 16+ caracteres
+    if (!env.ADMIN_KEY || env.ADMIN_KEY.length < 16) return json({ error: "Falta configurar ADMIN_KEY (mínimo 16 caracteres)" }, 503);
     if (!authed(req, env)) return json({ error: "Contraseña incorrecta" }, 401);
 
     // ponytail: un solo valor en KV; si dos admins guardan a la vez gana el último. Pasar a D1 si hay varios admins.
