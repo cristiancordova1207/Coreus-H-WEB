@@ -1,5 +1,7 @@
 {
-  "name": "coreus",
+  "name": "coreus-shop",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "." }
+  "assets": { "directory": ".", "binding": "ASSETS" },
+  "kv_namespaces": [{ "binding": "REVIEWS", "id": "7e787e07320e4ab696c7250304ef9cda" }]
 }

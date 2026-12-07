@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Coreus · Admin reseñas</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--line:#2a1840;--line2:#3d2160;--txt:#f3ecff;--mute:#a593c2;--p1:#b44dff;--p2:#7c2cff;--ok:#2fdc75}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#07040d radial-gradient(900px 500px at 50% -120px,#3a1266,transparent 70%);color:var(--txt);min-height:100vh;padding:40px 16px}
+h1,h2,b,.btn{font-family:Archivo,sans-serif}
+.wrap{max-width:980px;margin:0 auto;display:grid;gap:22px}
+.top{display:flex;align-items:center;gap:12px}
+.top img{width:44px}
+h1{font-size:26px;font-weight:900}
+h2{font-size:17px;font-weight:800;margin-bottom:14px}
+.box{padding:24px;border-radius:18px;border:1px solid var(--line2);background:rgba(20,11,32,.85)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+label{display:block;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:1px;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line2);background:#0d0717;color:var(--txt);font:15px Inter}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--p1);border-color:transparent}
+.pick{display:flex;gap:6px}
+.pick button{width:38px;height:38px;border-radius:8px;border:0;cursor:pointer;font-size:19px;color:#fff;background:rgba(255,255,255,.08)}
+.pick button.on{background:#00b67a}
+.btn{border:0;cursor:pointer;font-weight:800;font-size:14px;letter-spacing:.8px;text-transform:uppercase;color:#fff;padding:13px 22px;border-radius:12px;background:linear-gradient(135deg,var(--p1),var(--p2));margin-top:18px}
+.msg{margin-top:12px;font-size:14px;min-height:20px}
+.err{color:#ff6b8a}.okm{color:var(--ok)}
+/* tarjeta igual que en la web */
+.rev{padding:22px;border-radius:18px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(30,15,50,.7),rgba(14,7,24,.85))}
+.who{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:800 14px Archivo;color:#fff;flex:none}
+.who b{font-size:15px;display:flex;align-items:center;gap:8px}
+.who b img{width:20px;border-radius:3px}
+.who small{display:block;color:var(--ok);font-size:11.5px;font-weight:600;margin-top:2px}
+.st{display:flex;gap:4px;margin-bottom:14px}
+.st i{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff;background:#00b67a}
+.st i.off{background:rgba(255,255,255,.08);color:#6f5d8c}
+.rev p{color:#d9cdee;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere}
+.list{display:grid;gap:12px}
+.item{display:flex;gap:14px;align-items:flex-start}
+.item .rev{flex:1}
+.del{border:1px solid #5a2140;background:rgba(255,60,100,.1);color:#ff8aa5;border-radius:10px;padding:9px 12px;cursor:pointer;font:600 13px Inter}
+a{color:var(--mute)}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="logo.png" alt=""><h1>Reseñas de Coreus</h1><a href="/" style="margin-left:auto">← Ver la web</a></div>
+
+  <div class="box">
+    <label for="key" style="margin-top:0">Contraseña de admin</label>
+    <input id="key" type="password" autocomplete="current-password" placeholder="Tu ADMIN_KEY">
+  </div>
+
+  <div class="cols">
+    <form class="box" id="form">
+      <h2>Añadir reseña</h2>
+      <label for="n">Nombre (Discord)</label>
+      <input id="n" maxlength="32" required>
+      <label for="c">País</label>
+      <select id="c"></select>
+      <label>Estrellas</label>
+      <div class="pick" id="pick"></div>
+      <label for="t">Reseña</label>
+      <textarea id="t" maxlength="400" required></textarea>
+      <button class="btn">Publicar reseña</button>
+      <div class="msg" id="msg"></div>
+    </form>
+    <div class="box"><h2>Vista previa</h2><div id="prev"></div></div>
+  </div>
+
+  <div class="box"><h2>Publicadas (<span id="count">0</span>)</h2><div class="list" id="list"></div></div>
+</div>
+
+<script>
+const COUNTRIES = {ar:"Argentina",bo:"Bolivia",br:"Brasil",cl:"Chile",co:"Colombia",cr:"Costa Rica",cu:"Cuba",do:"Rep. Dominicana",ec:"Ecuador",sv:"El Salvador",es:"España",us:"Estados Unidos",gt:"Guatemala",hn:"Honduras",mx:"México",ni:"Nicaragua",pa:"Panamá",py:"Paraguay",pe:"Perú",pr:"Puerto Rico",uy:"Uruguay",ve:"Venezuela",ca:"Canadá",fr:"Francia",de:"Alemania",it:"Italia",pt:"Portugal",gb:"Reino Unido"};
+const COLS = ["#7c3aed,#c026d3","#f59e0b,#ea580c","#6366f1,#3b82f6","#ec4899,#8b5cf6","#10b981,#0ea5e9"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const stars = e => `<div class="st">${[1,2,3,4,5].map(i=>`<i class="${i>e?"off":""}">★</i>`).join("")}</div>`;
+const card = (r,i=0) => `<div class="rev"><div class="who"><div class="av" style="background:linear-gradient(135deg,${COLS[i%COLS.length]})">${esc(r.n.slice(0,2).toUpperCase()||"?")}</div><div><b>${esc(r.n||"Nombre")} <img src="https://flagcdn.com/w40/${r.c}.png" alt="${esc(COUNTRIES[r.c]||"")}"></b><small>✓ Verificado</small></div></div>${stars(r.e)}<p>${esc(r.t||"Texto de la reseña…")}</p></div>`;
+
+let stars_ = 5;
+$("#c").innerHTML = Object.entries(COUNTRIES).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("#key").value = localStorage.coreusKey || "";
+$("#key").oninput = e => localStorage.coreusKey = e.target.value;
+const draw = () => {
+  $("#pick").innerHTML = [1,2,3,4,5].map(i=>`<button type="button" data-i="${i}" class="${i<=stars_?"on":""}">★</button>`).join("");
+  $("#prev").innerHTML = card({n:$("#n").value,c:$("#c").value,e:stars_,t:$("#t").value});
+};
+$("#pick").onclick = e => { if(e.target.dataset.i){ stars_ = +e.target.dataset.i; draw(); } };
+$("#form").oninput = draw; draw();
+
+const api = (method, body, q="") => fetch("/api/reviews"+q, {method, headers:{"content-type":"application/json", authorization:"Bearer "+$("#key").value}, body: body && JSON.stringify(body)})
+  .then(async r => { const d = await r.json().catch(()=>({})); if(!r.ok) throw new Error(d.error||"Error "+r.status); return d; });
+
+async function load(){
+  const all = await api("GET");
+  $("#count").textContent = all.length;
+  $("#list").innerHTML = all.map((r,i)=>`<div class="item">${card(r,i)}<button class="del" data-id="${r.id}">Borrar</button></div>`).join("") || `<p style="color:var(--mute)">Todavía no hay reseñas.</p>`;
+}
+$("#list").onclick = async e => {
+  const id = e.target.dataset.id; if(!id || !confirm("¿Borrar esta reseña de la web?")) return;
+  try{ await api("DELETE", null, "?id="+encodeURIComponent(id)); load(); }catch(err){ alert(err.message); }
+};
+$("#form").onsubmit = async e => {
+  e.preventDefault(); const m = $("#msg");
+  try{
+    await api("POST", {n:$("#n").value, c:$("#c").value, e:stars_, t:$("#t").value});
+    m.className = "msg okm"; m.textContent = "✓ Publicada en la web";
+    $("#n").value = $("#t").value = ""; stars_ = 5; draw(); load();
+  }catch(err){ m.className = "msg err"; m.textContent = err.message; }
+};
+load();
+</script>
+</body>
+</html>

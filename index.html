@@ -109,7 +109,9 @@ section{padding:70px 0}
 .rev{width:340px;flex:none;padding:22px;border-radius:var(--r);border:1px solid var(--line2);background:linear-gradient(180deg,rgba(30,15,50,.7),rgba(14,7,24,.85))}
 .who{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:800 14px Archivo;color:#fff}
-.who b{font-family:Archivo;font-size:15px}
+.who b{font-family:Archivo;font-size:15px;display:flex;align-items:center;gap:8px}
+.who b img{width:20px;border-radius:3px}
+.rev p{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .who small{display:block;color:var(--ok);font-size:11.5px;font-weight:600;margin-top:2px}
 .st{display:flex;gap:4px;margin-bottom:14px}
 .st i{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff;background:#00b67a}
@@ -303,14 +305,16 @@ $("#yr").textContent = new Date().getFullYear();
 $("#track").innerHTML = (GAMES.map(card).join("")).repeat(2);
 $("#grid").innerHTML = GAMES.map(card).join("");
 
-// Opiniones REALES de clientes: copia aquí las que te dejen en Discord.
-// Ejemplo: {n:"bruno", f:"🇦🇷", e:5, t:"rápido y fácil de usar"}
-const REVIEWS = [];
+// Opiniones: se añaden desde /admin y se leen de /api/reviews
 const COLS = ["#7c3aed,#c026d3","#f59e0b,#ea580c","#6366f1,#3b82f6","#ec4899,#8b5cf6","#10b981,#0ea5e9"];
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const stars = e => `<div class="st">${[1,2,3,4,5].map(i=>`<i class="${i>e?"off":""}">★</i>`).join("")}</div>`;
-$("#reviews").innerHTML = REVIEWS.length
-  ? `<div class="rail"><div class="revs">${REVIEWS.map((r,i)=>`<div class="rev"><div class="who"><div class="av" style="background:linear-gradient(135deg,${COLS[i%COLS.length]})">${r.n.slice(0,2).toUpperCase()}</div><div><b>${r.n} ${r.f||""}</b><small>✓ Cliente</small></div></div>${stars(r.e)}<p>${r.t}</p></div>`).join("").repeat(2)}</div></div>`
-  : `<div class="wrap"><div class="empty">${stars(5)}<h3>Todavía no hay opiniones</h3><p>Coreus HWID sale muy pronto. Cuando lo pruebes, deja tu opinión en nuestro Discord.</p><a class="btn" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener">Ir al Discord ↗</a></div></div>`;
+const rev = (r,i) => `<div class="rev"><div class="who"><div class="av" style="background:linear-gradient(135deg,${COLS[i%COLS.length]})">${esc(r.n.slice(0,2).toUpperCase())}</div><div><b>${esc(r.n)} <img src="https://flagcdn.com/w40/${esc(r.c)}.png" alt=""></b><small>✓ Verificado</small></div></div>${stars(r.e)}<p>${esc(r.t)}</p></div>`;
+fetch("/api/reviews").then(r => r.ok ? r.json() : []).catch(() => []).then(all => {
+  if (!all.length) return $("#reviews").innerHTML = `<div class="wrap"><div class="empty">${stars(5)}<h3>Todavía no hay opiniones</h3><p>Coreus HWID sale muy pronto. Cuando lo pruebes, deja tu opinión en nuestro Discord.</p><a class="btn" href="https://discord.gg/T652NEVQJh" target="_blank" rel="noopener">Ir al Discord ↗</a></div></div>`;
+  const set = all.map(rev).join("");
+  $("#reviews").innerHTML = `<div class="rail"><div class="revs">${set.repeat(2 * Math.ceil(6 / all.length))}</div></div>`;
+});
 
 $("#mini").innerHTML = GAMES.map(g=>`<span>${g.n}</span>`).join("");
 
