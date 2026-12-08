@@ -2,5 +2,6 @@
   "name": "coreus-shop",
   "pages_build_output_dir": "./public",
   "compatibility_date": "2026-12-01",
+  "d1_databases": [{ "binding": "LIC", "database_name": "coreus-licenses", "database_id": "4a8731b2-5b9b-4ee5-94c1-d387846d0383" }],
   "kv_namespaces": [{ "binding": "REVIEWS", "id": "7e787e07320e4ab696c7250304ef9cda" }]
 }

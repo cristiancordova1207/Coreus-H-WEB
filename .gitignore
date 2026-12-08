@@ -5,3 +5,6 @@
 .env*
 !.env.example
 .admin_key
+.license_admin_key
+.license_private.pem
+.license_pepper
