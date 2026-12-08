@@ -1,7 +1,7 @@
-"""Gestor de keys de Coreus (usa la clave de admin de .license_admin_key, que no se sube a GitHub).
+﻿r"""Gestor de keys de Coreus (usa la clave de admin de .license_admin_key, que no se sube a GitHub).
   python tools/keys.py crear hwid day 5 "nota"      planes: day | week | month | lifetime
   python tools/keys.py lista
-  python tools/keys.py revocar XXXXX                 (últimos 5 caracteres de la key)
+  python tools/keys.py revocar XXXXX                 (Ãºltimos 5 caracteres de la key)
   python tools/keys.py activar XXXXX
   python tools/keys.py resetpc XXXXX                 (deja usar la key en otro PC)
   python tools/keys.py eventos
@@ -26,7 +26,7 @@ if a[0] == "crear":
     print("\n".join(r.get("keys", [])) or r)
 elif a[0] == "lista":
     for k in call({"op": "list"}).get("keys", []):
-        print(f"…{k['hint']}  {k['product']:<9} {k['plan']:<9} {k['status']:<8} PC:{'sí' if k['bound'] else 'no'}  activada {when(k['activated'])}  caduca {when(k['expires']) if k['plan'] != 'lifetime' else 'nunca'}  usos {k['uses']}  {k['note'] or ''}")
+        print(f"â€¦{k['hint']}  {k['product']:<9} {k['plan']:<9} {k['status']:<8} PC:{'sÃ­' if k['bound'] else 'no'}  activada {when(k['activated'])}  caduca {when(k['expires']) if k['plan'] != 'lifetime' else 'nunca'}  usos {k['uses']}  {k['note'] or ''}")
 elif a[0] in ("revocar", "activar", "resetpc"):
     print(call({"op": {"revocar": "revoke", "activar": "unrevoke", "resetpc": "reset_hwid"}[a[0]], "hint": a[1]}))
 elif a[0] == "eventos":
